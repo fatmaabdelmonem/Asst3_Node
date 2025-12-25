@@ -1,0 +1,16 @@
+1. Event Loop: حلقة مستمرة بتفحص الـ call stack و الـ event queue لمعالجة الكود الغير متزامن.
+
+2. Libuv: مكتبة C/C++ بتدير I/O غير متزامن و الـ event loop في Node.js.
+
+3. Asynchronous Operations: Node.js يستخدم event loop + callback queue + thread pool لمعالجة العمليات بدون حجب الـ main thread.
+
+4. Call Stack vs Event Queue vs Event Loop:
+   - Call Stack: ينفذ الكود المتزامن.
+   - Event Queue: يخزن الـ callbacks للعمليات الغير متزامنة.
+   - Event Loop: يراقب Call Stack ويعالج الـ callbacks من Event Queue.
+
+5. Thread Pool: مجموعة من threads لمعالجة I/O ثقيل. حجمها بيتحكم فيه بـ process.env.UV_THREADPOOL_SIZE = 8 قبل تشغيل الكود.
+
+6. Blocking vs Non-Blocking: 
+   - الكود المتزامن يحجب الـ thread الرئيسي.
+   - الكود الغير متزامن يروح لل thread pool أو الـ event loop لمعالجته بدون حجب الـ main thread.
